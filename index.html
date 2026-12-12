@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChromaPress Studio | Custom DTF Apparel &amp; Merch</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Bebas Neue, Pacifico, Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;family=Pacifico&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif'],
+                        script: ['Pacifico', 'cursive'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        studio: {
+                            950: '#09090b',
+                            900: '#121216',
+                            800: '#1c1c22',
+                            700: '#27272f',
+                        },
+                        neon: {
+                            cyan: '#00f5d4',
+                            magenta: '#ff007f',
+                            gold: '#ffb703',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar & gradient text utilities */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f5d4;
+        }
+        .text-gradient-vibrant {
+            background: linear-gradient(135deg, #00f5d4 0%, #ff007f 55%, #ffb703 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-vibrant {
+            background: linear-gradient(135deg, #00f5d4 0%, #ff007f 60%, #ffb703 100%);
+        }
+        .border-gradient-subtle {
+            position: relative;
+        }
+        .garment-shadow {
+            filter: drop-shadow(0 25px 30px rgba(0, 0, 0, 0.65));
+        }
+        /* Fabric grain overlay effect for realism on preview */
+        .fabric-texture {
+            background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0);
+            background-size: 4px 4px;
+        }
+    </style>
+</head>
+<body class="bg-studio-950 text-zinc-100 font-sans antialiased selection:bg-neon-magenta selection:text-white overflow-x-hidden">
+
+    <!-- Top Promo Bar -->
+    <div class="bg-gradient-to-r from-neon-cyan via-neon-magenta to-neon-gold text-studio-950 text-xs sm:text-sm font-bold py-2 px-4 text-center tracking-wide">
+        <i class="fa-solid fa-bolt mr-1.5"></i> NO MINIMUM ORDERS • FULL-COLOR PHOTOGRAPHIC DTF PRINTS • FAST 3–5 DAY TURNAROUND
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-studio-950/85 backdrop-blur-lg border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-vibrant p-0.5 shadow-lg shadow-neon-magenta/20 group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-studio-950 rounded-[10px] flex items-center justify-center">
+                        <i class="fa-solid fa-layer-group text-transparent bg-clip-text bg-gradient-vibrant text-lg"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-extrabold text-xl tracking-tight text-white">CHROMA<span class="text-neon-cyan">PRESS</span></span>
+                    <span class="block text-[10px] uppercase tracking-[0.2em] text-zinc-400 -mt-1">Custom DTF Studio</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                <a href="#catalog" class="hover:text-neon-cyan transition-colors">What We Customize</a>
+                <a href="#customizer" class="hover:text-neon-cyan transition-colors">Live Builder &amp; Quote</a>
+                <a href="#why-dtf" class="hover:text-neon-cyan transition-colors">Why DTF?</a>
+                <a href="#faq" class="hover:text-neon-cyan transition-colors">FAQ</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="flex items-center gap-3">
+                <a href="#customizer" class="inline-flex items-center gap-2 bg-white text-studio-950 hover:bg-neon-cyan hover:text-studio-950 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full transition-all shadow-lg hover:shadow-neon-cyan/25">
+                    <span>Design &amp; Quote</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+        <!-- Ambient Background Glows -->
+        <div class="absolute top-10 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-neon-cyan/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-neon-magenta/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-studio-800/90 border border-zinc-700/80 text-xs font-semibold text-neon-cyan mb-6">
+                        <span class="w-2 h-2 rounded-full bg-neon-cyan animate-ping"></span>
+                        Direct-To-Film (DTF) Custom Heat Press Studio
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.05] mb-6">
+                        Your Vision, <br class="hidden sm:inline">
+                        <span class="text-gradient-vibrant">Pressed to Perfection.</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Custom apparel and merch that pops—with <strong class="text-white">zero minimum order limits</strong>. We fuse commercial-grade Direct-to-Film transfers onto premium tees, hoodies, hats, and totes for ultra-vibrant full-color detail, a soft stretchable feel, and 50+ wash durability on cotton, poly, and blends.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#customizer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-vibrant text-studio-950 font-extrabold text-base px-8 py-4 rounded-2xl shadow-xl shadow-neon-magenta/20 hover:opacity-95 hover:scale-[1.02] transition-all">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            Start Your Custom Order
+                        </a>
+                        <a href="#catalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-studio-800 hover:bg-studio-700 border border-zinc-700 text-white font-semibold text-base px-7 py-4 rounded-2xl transition-all">
+                            Explore Items &amp; Pricing
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="mt-10 pt-8 border-t border-zinc-800/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-white">1 Piece</div>
+                            <div class="text-xs text-zinc-400">Minimum Order</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-neon-cyan">Unlimited</div>
+                            <div class="text-xs text-zinc-400">Colors &amp; Gradients</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-neon-gold">50+ Washes</div>
+                            <div class="text-xs text-zinc-400">No Cracking/Peeling</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-studio-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl animate-float">
+                        <!-- Top badge -->
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Live DTF Color Pop</span>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-semibold">
+                                <i class="fa-solid fa-check-circle mr-1"></i> Ready to Press
+                            </span>
+                        </div>
+
+                        <!-- Stylized T-Shirt Showcase SVG -->
+                        <div class="relative aspect-square rounded-2xl bg-gradient-to-b from-studio-800 to-studio-950 border border-zinc-800/80 flex items-center justify-center p-6 overflow-hidden">
+                            <div class="absolute inset-0 fabric-texture opacity-50"></div>
+                            <svg viewBox="0 0 400 400" class="w-full h-full garment-shadow">
+                                <!-- Dark Charcoal Tee -->
+                                <path d="M115,45 L155,32 C170,48 230,48 245,32 L285,45 L365,105 L330,165 L285,135 L285,365 L115,365 L115,135 L70,165 L35,105 Z" fill="#18181b" stroke="#3f3f46" stroke-width="3"></path>
+                                <!-- Collar Ribbing -->
+                                <path d="M155,32 C170,58 230,58 245,32 C230,46 170,46 155,32 Z" fill="#27272a"></path>
+                                <!-- Vibrant DTF Graphic Badge on Chest -->
+                                <defs>
+                                    <linearGradient id="heroPrintGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#00f5d4"></stop>
+                                        <stop offset="50%" stop-color="#ff007f"></stop>
+                                        <stop offset="100%" stop-color="#ffb703"></stop>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="200" cy="185" r="58" fill="url(#heroPrintGrad)" opacity="0.95"></circle>
+                                <polygon points="200,142 238,210 162,210" fill="#09090b" opacity="0.85"></polygon>
+                                <circle cx="200" cy="185" r="16" fill="#00f5d4"></circle>
+                                <text x="200" y="266" text-anchor="middle" fill="#ffffff" font-family="Bebas Neue, sans-serif" font-size="24" letter-spacing="3">CUSTOM DTF STUDIO</text>
+                                <text x="200" y="283" text-anchor="middle" fill="#00f5d4" font-family="Inter, sans-serif" font-weight="700" font-size="9" letter-spacing="2">HIGH-DEFINITION TRANSFER</text>
+                            </svg>
+                        </div>
+
+                        <!-- Caption footer -->
+                        <div class="mt-5 flex items-center justify-between text-xs text-zinc-400">
+                            <span><i class="fa-solid fa-shirt text-neon-cyan mr-1.5"></i> Heavyweight 100% Cotton Tee</span>
+                            <span class="text-white font-bold">From $16.00 / ea</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. "WHAT WE CAN CUSTOMIZE" SHOWCASE GRID -->
+    <section id="catalog" class="py-20 bg-studio-900/60 border-y border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-neon-cyan text-xs font-bold uppercase tracking-[0.2em]">Versatile Heat-Press Capabilities</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4">What We Can Customize</h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    Because Direct-to-Film adheres cleanly to cotton, polyester, nylon, canvas, and tri-blends, we can personalize nearly any soft good—or press onto garments you already own.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: T-Shirts & Hoodies -->
+                <div class="group bg-studio-900 border border-zinc-800 hover:border-neon-cyan/60 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan text-2xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-shirt"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-white">Tees &amp; Hoodies</h3>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Soft ring-spun tees, heavyweight streetwear blanks, and cozy fleece hoodies with crisp full-chest or oversized back prints.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-zinc-800/80">
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="text-zinc-400">Starting at <strong class="text-white text-sm">$16</strong></span>
+                            <span class="text-neon-cyan font-medium"><i class="fa-regular fa-clock mr-1"></i>3–5 Days</span>
+                        </div>
+                        <button onclick="selectPresetItem('tshirt')" class="w-full py-2.5 px-4 rounded-xl bg-studio-800 group-hover:bg-neon-cyan group-hover:text-studio-950 text-white text-xs font-bold transition-colors">
+                            Customize in Builder
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Tote Bags & Canvas -->
+                <div class="group bg-studio-900 border border-zinc-800 hover:border-neon-magenta/60 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-neon-magenta/10 border border-neon-magenta/30 flex items-center justify-center text-neon-magenta text-2xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-white">Totes &amp; Canvas</h3>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Heavy-duty cotton canvas totes, drawstring backpacks, and aprons with vibrant logos that resist abrasion and daily wear.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-zinc-800/80">
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="text-zinc-400">Starting at <strong class="text-white text-sm">$12</strong></span>
+                            <span class="text-neon-magenta font-medium"><i class="fa-regular fa-clock mr-1"></i>2–4 Days</span>
+                        </div>
+                        <button onclick="selectPresetItem('tote')" class="w-full py-2.5 px-4 rounded-xl bg-studio-800 group-hover:bg-neon-magenta group-hover:text-white text-white text-xs font-bold transition-colors">
+                            Customize in Builder
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Hats & Beanies -->
+                <div class="group bg-studio-900 border border-zinc-800 hover:border-neon-gold/60 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-neon-gold/10 border border-neon-gold/30 flex items-center justify-center text-neon-gold text-2xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-hat-cowboy-side"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-white">Hats &amp; Beanies</h3>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Structured trucker caps, dad hats, and knit beanies pressed on a dedicated curved hat press for razor-sharp emblems.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-zinc-800/80">
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="text-zinc-400">Starting at <strong class="text-white text-sm">$15</strong></span>
+                            <span class="text-neon-gold font-medium"><i class="fa-regular fa-clock mr-1"></i>3–5 Days</span>
+                        </div>
+                        <button onclick="selectPresetItem('hat')" class="w-full py-2.5 px-4 rounded-xl bg-studio-800 group-hover:bg-neon-gold group-hover:text-studio-950 text-white text-xs font-bold transition-colors">
+                            Customize in Builder
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4: Team Jerseys & Event Merch -->
+                <div class="group bg-studio-900 border border-zinc-800 hover:border-purple-400/60 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-2xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-white">Teams &amp; BYO Gear</h3>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Custom jerseys, family reunion shirts, staff uniforms, or bring your own blanks for professional press-only service.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-zinc-800/80">
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="text-zinc-400">Press-Only <strong class="text-white text-sm">$8</strong></span>
+                            <span class="text-purple-400 font-medium"><i class="fa-regular fa-clock mr-1"></i>2–4 Days</span>
+                        </div>
+                        <button onclick="selectPresetItem('byo')" class="w-full py-2.5 px-4 rounded-xl bg-studio-800 group-hover:bg-purple-500 group-hover:text-white text-white text-xs font-bold transition-colors">
+                            Customize in Builder
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INTERACTIVE LIVE CUSTOMIZER & INSTANT QUOTE ESTIMATOR -->
+    <section id="customizer" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-neon-magenta text-xs font-bold uppercase tracking-[0.2em]">Interactive Studio Mockup</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4">Design &amp; Instant Quote Builder</h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    Preview your custom text or sample artwork directly on your garment, test color combinations, and see real-time volume discounts.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- LEFT COLUMN: LIVE VISUAL MOCKUP PREVIEW (Sticky on Desktop) -->
+                <div class="lg:col-span-6 lg:sticky lg:top-24">
+                    <div class="bg-studio-900 border border-zinc-800 rounded-3xl p-5 sm:p-8 shadow-2xl">
+                        <!-- Mockup Header Bar -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-zinc-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-neon-cyan"></span>
+                                <span id="previewLabelItem" class="text-sm font-bold text-white">Classic T-Shirt</span>
+                                <span class="text-zinc-600">•</span>
+                                <span id="previewLabelColor" class="text-xs font-medium text-zinc-400">Jet Black</span>
+                            </div>
+                            <span id="previewLabelPlacement" class="px-2.5 py-1 rounded-lg bg-studio-800 text-neon-cyan text-xs font-semibold">Front Center • Standard</span>
+                        </div>
+
+                        <!-- Interactive Canvas Stage -->
+                        <div class="relative aspect-square w-full rounded-2xl bg-gradient-to-br from-studio-800 via-studio-900 to-studio-950 border border-zinc-800/90 flex items-center justify-center overflow-hidden p-4">
+                            <!-- Subtle Studio Grid -->
+                            <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(#3f3f46 1px, transparent 1px), linear-gradient(90deg, #3f3f46 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+                            <!-- Dynamic Garment SVG Container -->
+                            <div id="garmentSvgWrapper" class="relative w-full h-full flex items-center justify-center garment-shadow transition-all duration-300">
+                    <svg viewBox="0 0 400 400" class="w-full h-full max-h-[380px]">
+                        <path d="M112,48 L155,32 C172,48 228,48 245,32 L288,48 L368,108 L332,168 L285,136 L285,368 L115,368 L115,136 L68,168 L32,108 Z" fill="#18181b" stroke="#52525b" stroke-width="2.5" stroke-linejoin="round"></path>
+                        <path d="M155,32 C170,62 230,62 245,32 C230,48 170,48 155,32 Z" fill="#27272a" stroke="#52525b" stroke-width="1.5"></path>
+                        
+                    </svg>
+                </div>
+
+                            <!-- Live Print Overlay Zone -->
+                            <div id="printOverlayZone" class="absolute transition-all duration-300 flex flex-col items-center justify-center text-center pointer-events-none select-none overflow-hidden p-1.5 border border-dashed border-neon-cyan/40 rounded-lg bg-black/5" style="top: 31%; left: 33%; width: 34%; height: 36%;">
+                                <!-- Sample Graphic / Uploaded Image -->
+                                <div id="graphicPreviewContainer" class="mb-1 flex items-center justify-center"><i class="fa-solid fa-bolt text-2xl sm:text-4xl text-transparent bg-clip-text bg-gradient-vibrant drop-shadow"></i></div>
+                                <!-- Custom Text Preview -->
+                                <div id="textPreviewOutput" class="font-display tracking-wider leading-tight break-words max-w-full drop-shadow" style="color: rgb(255, 255, 255); font-size: 1.05rem;">YOUR BRAND</div>
+                            </div>
+
+                            <!-- Helper Hint -->
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-zinc-400 bg-studio-950/80 backdrop-blur px-3 py-1.5 rounded-xl border border-zinc-800/80">
+                                <span><i class="fa-solid fa-eye text-neon-cyan mr-1"></i> Dashed box shows print zone</span>
+                                <span id="printDimensionsHint">Approx. 10" × 12"</span>
+                            </div>
+                        </div>
+
+                        <!-- Live Instant Quote Summary Card -->
+                        <div class="mt-6 bg-studio-950 border border-zinc-800 rounded-2xl p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Estimated Total</span>
+                                        <span id="discountBadge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-bold">
+                                            15% Bulk Savings!
+                                        </span>
+                                    </div>
+                                    <div class="flex items-baseline gap-3 mt-1">
+                                        <span id="totalPriceDisplay" class="text-3xl sm:text-4xl font-black text-white">$18.00</span>
+                                        <span class="text-sm text-zinc-400">
+                                            (<span id="unitPriceDisplay" class="text-neon-cyan font-bold">$18.00</span> / item)
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <button onclick="openOrderModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-vibrant text-studio-950 font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-neon-cyan/15 hover:opacity-95 hover:scale-[1.02] transition-all">
+                                    <span>Submit Custom Request</span>
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: CONFIGURATION CONTROLS -->
+                <div class="lg:col-span-6 space-y-6">
+                    
+                    <!-- Step 1: Item & Color -->
+                    <div class="bg-studio-900 border border-zinc-800 rounded-3xl p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-7 h-7 rounded-full bg-neon-cyan text-studio-950 font-black text-xs flex items-center justify-center">1</span>
+                            <h3 class="text-lg font-bold text-white">Choose Item &amp; Garment Color</h3>
+                        </div>
+
+                        <!-- Item Selector Grid -->
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2.5">Garment / Product Type</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-6" id="itemSelectorGroup">
+                            <button type="button" data-item="tshirt" class="item-btn active-item text-left p-3 rounded-xl border border-neon-cyan bg-neon-cyan/10 transition-all">
+                                <div class="text-sm font-bold text-white">T-Shirt</div>
+                                <div class="text-xs text-zinc-400">Base $14.00</div>
+                            </button>
+                            <button type="button" data-item="hoodie" class="item-btn text-left p-3 rounded-xl border border-zinc-800 bg-studio-950 hover:border-zinc-600 transition-all">
+                                <div class="text-sm font-bold text-white">Hoodie</div>
+                                <div class="text-xs text-zinc-400">Base $28.00</div>
+                            </button>
+                            <button type="button" data-item="tote" class="item-btn text-left p-3 rounded-xl border border-zinc-800 bg-studio-950 hover:border-zinc-600 transition-all">
+                                <div class="text-sm font-bold text-white">Tote Bag</div>
+                                <div class="text-xs text-zinc-400">Base $10.00</div>
+                            </button>
+                            <button type="button" data-item="hat" class="item-btn text-left p-3 rounded-xl border border-zinc-800 bg-studio-950 hover:border-zinc-600 transition-all">
+                                <div class="text-sm font-bold text-white">Cap / Hat</div>
+                                <div class="text-xs text-zinc-400">Base $13.00</div>
+                            </button>
+                            <button type="button" data-item="byo" class="item-btn col-span-2 sm:col-span-2 text-left p-3 rounded-xl border border-zinc-800 bg-studio-950 hover:border-zinc-600 transition-all">
+                                <div class="text-sm font-bold text-white">Bring-Your-Own Garment</div>
+                                <div class="text-xs text-zinc-400">Pressing service only • Base $6.00</div>
+                            </button>
+                        </div>
+
+                        <!-- Color Swatches -->
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2.5">Garment Color</label>
+                        <div class="flex flex-wrap gap-3" id="colorSelectorGroup">
+                            <button type="button" data-color="black" data-hex="#18181b" data-name="Jet Black" class="color-btn ring-2 ring-neon-cyan ring-offset-2 ring-offset-studio-900 w-10 h-10 rounded-full bg-[#18181b] border border-zinc-600 transition-transform hover:scale-110" title="Jet Black"></button>
+                            <button type="button" data-color="white" data-hex="#f4f4f5" data-name="Crisp White" class="color-btn w-10 h-10 rounded-full bg-[#f4f4f5] border border-zinc-400 transition-transform hover:scale-110" title="Crisp White"></button>
+                            <button type="button" data-color="navy" data-hex="#1e293b" data-name="Midnight Navy" class="color-btn w-10 h-10 rounded-full bg-[#1e293b] border border-zinc-600 transition-transform hover:scale-110" title="Midnight Navy"></button>
+                            <button type="button" data-color="gray" data-hex="#71717a" data-name="Heather Gray" class="color-btn w-10 h-10 rounded-full bg-[#71717a] border border-zinc-500 transition-transform hover:scale-110" title="Heather Gray"></button>
+                            <button type="button" data-color="red" data-hex="#b91c1c" data-name="Crimson Red" class="color-btn w-10 h-10 rounded-full bg-[#b91c1c] border border-red-400/50 transition-transform hover:scale-110" title="Crimson Red"></button>
+                            <button type="button" data-color="green" data-hex="#15803d" data-name="Forest Green" class="color-btn w-10 h-10 rounded-full bg-[#15803d] border border-emerald-400/50 transition-transform hover:scale-110" title="Forest Green"></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Print Placement & Size -->
+                    <div class="bg-studio-900 border border-zinc-800 rounded-3xl p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-7 h-7 rounded-full bg-neon-magenta text-white font-black text-xs flex items-center justify-center">2</span>
+                            <h3 class="text-lg font-bold text-white">Print Placement &amp; Transfer Size</h3>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Placement</label>
+                                <select id="placementSelect" class="w-full bg-studio-950 border border-zinc-700 text-white text-sm rounded-xl px-3.5 py-3 focus:outline-none focus:border-neon-cyan">
+                                    <option value="front">Front Center</option>
+                                    <option value="chest">Left Chest</option>
+                                    <option value="back">Full Back</option>
+                                    <option value="sleeve">Sleeve / Side</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">DTF Print Size</label>
+                                <select id="sizeSelect" class="w-full bg-studio-950 border border-zinc-700 text-white text-sm rounded-xl px-3.5 py-3 focus:outline-none focus:border-neon-cyan">
+                                    <option value="pocket">Pocket / Logo (4"×4") — +$2.00</option>
+                                    <option value="standard" selected="">Standard (10"×12") — +$4.00</option>
+                                    <option value="oversized">Oversized (13"×17") — +$7.00</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Custom Artwork / Text Preview -->
+                    <div class="bg-studio-900 border border-zinc-800 rounded-3xl p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-7 h-7 rounded-full bg-neon-gold text-studio-950 font-black text-xs flex items-center justify-center">3</span>
+                            <h3 class="text-lg font-bold text-white">Customize Text or Sample Graphic</h3>
+                        </div>
+
+                        <!-- Sample Graphic Picker + File Upload Preview -->
+                        <div class="mb-4">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Graphic Badge / Upload Preview</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button type="button" data-graphic="none" class="graphic-btn p-2.5 rounded-xl border border-zinc-800 bg-studio-950 text-xs font-semibold text-zinc-300 hover:border-zinc-600">
+                                    Text Only
+                                </button>
+                                <button type="button" data-graphic="bolt" class="graphic-btn active-graphic p-2.5 rounded-xl border border-neon-cyan bg-neon-cyan/10 text-xs font-semibold text-white">
+                                    <i class="fa-solid fa-bolt text-neon-gold mr-1"></i> Neon Bolt
+                                </button>
+                                <button type="button" data-graphic="crown" class="graphic-btn p-2.5 rounded-xl border border-zinc-800 bg-studio-950 text-xs font-semibold text-zinc-300 hover:border-zinc-600">
+                                    <i class="fa-solid fa-crown text-neon-magenta mr-1"></i> Crown
+                                </button>
+                                <label class="cursor-pointer p-2.5 rounded-xl border border-dashed border-zinc-600 bg-studio-950 hover:border-neon-cyan text-xs font-semibold text-neon-cyan flex items-center justify-center gap-1 text-center">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <span>Upload</span>
+                                    <input type="file" id="liveArtworkUpload" accept="image/*" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Custom Text Input -->
+                        <div class="mb-4">
+                            <label for="customTextInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Custom Text (Optional)</label>
+                            <input type="text" id="customTextInput" maxlength="28" value="YOUR BRAND" placeholder="Type team name, slogan, or brand..." class="w-full bg-studio-950 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-neon-cyan">
+                        </div>
+
+                        <!-- Font & Ink Color Row -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Font Style</label>
+                                <div class="grid grid-cols-3 gap-2" id="fontSelectorGroup">
+                                    <button type="button" data-font="font-display" class="font-btn border border-neon-cyan bg-neon-cyan/10 text-white py-2 rounded-xl font-display text-base tracking-wider">BOLD</button>
+                                    <button type="button" data-font="font-script" class="font-btn border border-zinc-800 bg-studio-950 text-zinc-300 py-2 rounded-xl font-script text-sm">Script</button>
+                                    <button type="button" data-font="font-mono" class="font-btn border border-zinc-800 bg-studio-950 text-zinc-300 py-2 rounded-xl font-mono text-xs">TECH</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Text Color</label>
+                                <div class="flex items-center gap-2.5 h-10" id="textColorGroup">
+                                    <button type="button" data-tcolor="#ffffff" class="tcolor-btn ring-2 ring-neon-cyan ring-offset-2 ring-offset-studio-900 w-7 h-7 rounded-full bg-white border border-zinc-400"></button>
+                                    <button type="button" data-tcolor="#00f5d4" class="tcolor-btn w-7 h-7 rounded-full bg-neon-cyan"></button>
+                                    <button type="button" data-tcolor="#ff007f" class="tcolor-btn w-7 h-7 rounded-full bg-neon-magenta"></button>
+                                    <button type="button" data-tcolor="#ffb703" class="tcolor-btn w-7 h-7 rounded-full bg-neon-gold"></button>
+                                    <button type="button" data-tcolor="#18181b" class="tcolor-btn w-7 h-7 rounded-full bg-zinc-900 border border-zinc-500"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Quantity & Volume Tiers -->
+                    <div class="bg-studio-900 border border-zinc-800 rounded-3xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-full bg-emerald-400 text-studio-950 font-black text-xs flex items-center justify-center">4</span>
+                                <h3 class="text-lg font-bold text-white">Quantity &amp; Bulk Discounts</h3>
+                            </div>
+                            <span class="text-xs text-zinc-400">No Minimums!</span>
+                        </div>
+
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="flex items-center bg-studio-950 border border-zinc-700 rounded-xl p-1">
+                                <button type="button" id="qtyMinus" class="w-10 h-10 rounded-lg hover:bg-studio-800 text-white font-bold text-lg transition-colors">−</button>
+                                <input type="number" id="qtyInput" min="1" max="500" value="1" class="w-16 text-center bg-transparent text-white font-black text-lg focus:outline-none">
+                                <button type="button" id="qtyPlus" class="w-10 h-10 rounded-lg hover:bg-studio-800 text-white font-bold text-lg transition-colors">+</button>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="setQty(1)" class="px-3 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-xs font-semibold text-zinc-200">1 pc</button>
+                                <button type="button" onclick="setQty(10)" class="px-3 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-xs font-semibold text-neon-cyan">10 pcs (-15%)</button>
+                                <button type="button" onclick="setQty(25)" class="px-3 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-xs font-semibold text-neon-gold">25+ pcs (-25%)</button>
+                            </div>
+                        </div>
+
+                        <!-- Tier Progress Visual -->
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <div id="tier1Box" class="p-2.5 rounded-xl border border-neon-cyan bg-neon-cyan/10 text-white transition-colors">
+                                <div class="font-bold">1–9 Items</div>
+                                <div class="text-[11px] text-zinc-300">Standard Rate</div>
+                            </div>
+                            <div id="tier2Box" class="p-2.5 rounded-xl border border-zinc-800 bg-studio-950 text-zinc-400 transition-colors">
+                                <div class="font-bold">10–24 Items</div>
+                                <div class="text-[11px]">Save 15%</div>
+                            </div>
+                            <div id="tier3Box" class="p-2.5 rounded-xl border border-zinc-800 bg-studio-950 text-zinc-400 transition-colors">
+                                <div class="font-bold">25+ Items</div>
+                                <div class="text-[11px]">Save 25%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. WHY DTF? QUALITY COMPARISON SECTION -->
+    <section id="why-dtf" class="py-20 bg-studio-900/60 border-y border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-neon-gold text-xs font-bold uppercase tracking-[0.2em]">The Direct-To-Film Advantage</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4">Why DTF Beats Vinyl &amp; Screen Printing</h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    Traditional vinyl peels and feels like heavy plastic, while screen printing charges per color and requires big minimums. DTF gives you the best of every world.
+                </p>
+            </div>
+
+            <!-- 4 Feature Cards -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                <div class="bg-studio-950 border border-zinc-800 rounded-3xl p-6">
+                    <div class="w-12 h-12 rounded-2xl bg-neon-cyan/15 text-neon-cyan flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Photographic Detail</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Print complex gradients, shadows, fine lines, and millions of colors at up to 1440 DPI with zero extra color setup fees.
+                    </p>
+                </div>
+
+                <div class="bg-studio-950 border border-zinc-800 rounded-3xl p-6">
+                    <div class="w-12 h-12 rounded-2xl bg-neon-magenta/15 text-neon-magenta flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Stretches With Fabric</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Elastomeric polyurethane inks bond directly into fabric fibers—moving effortlessly with athletic wear without cracking.
+                    </p>
+                </div>
+
+                <div class="bg-studio-950 border border-zinc-800 rounded-3xl p-6">
+                    <div class="w-12 h-12 rounded-2xl bg-neon-gold/15 text-neon-gold flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Ultra-Soft Hand Feel</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        No stiff plastic box on your chest. Our hot-peel matte finish leaves a breathable, lightweight feel you barely notice.
+                    </p>
+                </div>
+
+                <div class="bg-studio-950 border border-zinc-800 rounded-3xl p-6">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Works on Any Fabric</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        100% cotton, dark polyester, fleece, nylon, denim, or canvas—colors stay razor-sharp and opaque even on jet-black garments.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Comparison Matrix Table -->
+            <div class="bg-studio-950 border border-zinc-800 rounded-3xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-zinc-800 bg-studio-900">
+                                <th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-zinc-400">Feature</th>
+                                <th class="py-4 px-6 text-sm font-black text-neon-cyan bg-neon-cyan/5">ChromaPress DTF</th>
+                                <th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-zinc-400">Heat Transfer Vinyl (HTV)</th>
+                                <th class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-zinc-400">Screen Printing</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-800/80 text-sm">
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-white">Minimum Order</td>
+                                <td class="py-4 px-6 font-bold text-neon-cyan bg-neon-cyan/5">1 Item (No Minimum)</td>
+                                <td class="py-4 px-6 text-zinc-400">1 Item</td>
+                                <td class="py-4 px-6 text-zinc-400">24–50+ Items</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-white">Full-Color Gradients &amp; Photos</td>
+                                <td class="py-4 px-6 font-bold text-emerald-400 bg-neon-cyan/5"><i class="fa-solid fa-check mr-1.5"></i> Unlimited Colors</td>
+                                <td class="py-4 px-6 text-rose-400"><i class="fa-solid fa-xmark mr-1.5"></i> Solid Colors Only</td>
+                                <td class="py-4 px-6 text-amber-400">Expensive per screen</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-white">Feel &amp; Stretchability</td>
+                                <td class="py-4 px-6 font-bold text-emerald-400 bg-neon-cyan/5"><i class="fa-solid fa-check mr-1.5"></i> Soft, Matte &amp; Flexible</td>
+                                <td class="py-4 px-6 text-zinc-400">Thick / Plastic feel</td>
+                                <td class="py-4 px-6 text-zinc-300">Soft</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-white">Works on Polyester &amp; Dark Fabrics</td>
+                                <td class="py-4 px-6 font-bold text-emerald-400 bg-neon-cyan/5"><i class="fa-solid fa-check mr-1.5"></i> Zero Dye Migration</td>
+                                <td class="py-4 px-6 text-zinc-300">Yes</td>
+                                <td class="py-4 px-6 text-zinc-400">Requires special inks</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FAQ ACCORDION SECTION -->
+    <section id="faq" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-neon-cyan text-xs font-bold uppercase tracking-[0.2em]">Got Questions?</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-3" id="faqAccordion">
+                <!-- FAQ 1 -->
+                <div class="bg-studio-900 border border-zinc-800 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between p-5 text-left font-bold text-white hover:text-neon-cyan transition-colors">
+                        <span>Is there really no minimum order quantity?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+                        Yes! You can order a single custom birthday shirt, a one-off sample for your clothing brand, or 100+ shirts for a company event. Bulk discounts automatically kick in at 10+ and 25+ pieces.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-studio-900 border border-zinc-800 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between p-5 text-left font-bold text-white hover:text-neon-cyan transition-colors">
+                        <span>What artwork file format should I upload?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+                        High-resolution <strong class="text-white">PNG files with a transparent background (300 DPI)</strong> work best, along with vector files (SVG, AI, PDF). Don't worry if your file isn't print-ready—we inspect every design and clean up backgrounds before pressing!
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-studio-900 border border-zinc-800 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between p-5 text-left font-bold text-white hover:text-neon-cyan transition-colors">
+                        <span>How do I wash and care for DTF printed apparel?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+                        Turn the garment inside out, machine wash cold on a gentle cycle, and tumble dry on low heat (or hang dry). Avoid ironing directly over the print or using bleach. Properly cared for, your print will easily outlast 50+ washes without cracking.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-studio-900 border border-zinc-800 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between p-5 text-left font-bold text-white hover:text-neon-cyan transition-colors">
+                        <span>How fast is production &amp; turnaround time?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+                        Most custom orders are printed, heat-pressed, and ready for pickup or shipping within <strong class="text-white">3–5 business days</strong> after artwork approval. Need a rush order for a weekend event? Mention your deadline in the order request form!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-studio-950 border-t border-zinc-800/80 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-gradient-vibrant flex items-center justify-center text-studio-950 font-black">
+                    <i class="fa-solid fa-layer-group text-sm"></i>
+                </div>
+                <span class="font-extrabold text-lg text-white">CHROMA<span class="text-neon-cyan">PRESS</span></span>
+            </div>
+            <p class="text-xs text-zinc-500 text-center">
+                Custom Direct-to-Film (DTF) Apparel &amp; Merchandise Studio • Vibrant Full-Color Heat Transfers
+            </p>
+            <div class="flex items-center gap-4 text-zinc-400">
+                <a href="#customizer" class="text-xs hover:text-neon-cyan transition-colors">Start Order</a>
+                <a href="#why-dtf" class="text-xs hover:text-neon-cyan transition-colors">Quality Guide</a>
+                <a href="#faq" class="text-xs hover:text-neon-cyan transition-colors">FAQ</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 6. CUSTOM ORDER INQUIRY / CHECKOUT MODAL -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-xl bg-studio-900 border border-zinc-700 rounded-3xl shadow-2xl overflow-hidden my-8">
+            
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 bg-studio-950 border-b border-zinc-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sparkles text-neon-cyan"></i>
+                    <h3 class="text-lg font-extrabold text-white">Submit Custom DTF Order Request</h3>
+                </div>
+                <button type="button" onclick="closeOrderModal()" class="w-8 h-8 rounded-full bg-studio-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Form View -->
+            <form id="customOrderForm" class="p-6 space-y-4">
+                <!-- Auto-Captured Specs Box -->
+                <div class="bg-studio-950 border border-zinc-800 rounded-2xl p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-neon-cyan mb-2">Your Configured Mockup Specs</div>
+                    <div id="modalSpecSummary" class="grid grid-cols-2 gap-y-1.5 text-xs text-zinc-300">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Your Name *</label>
+                        <input type="text" id="custName" required="" placeholder="Alex Rivera" class="w-full bg-studio-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-neon-cyan">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Email Address *</label>
+                        <input type="email" id="custEmail" required="" placeholder="alex@example.com" class="w-full bg-studio-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-neon-cyan">
+                    </div>
+                </div>
+
+                <!-- Artwork File Attachment Simulation -->
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Attach Print Artwork (PNG, SVG, PDF, AI)</label>
+                    <label class="flex items-center justify-between w-full bg-studio-950 border border-dashed border-zinc-700 hover:border-neon-cyan rounded-xl px-4 py-3 cursor-pointer transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-cloud-arrow-up text-neon-cyan text-lg"></i>
+                            <div>
+                                <div id="modalFileName" class="text-xs font-semibold text-white">Click to attach high-res design file</div>
+                                <div class="text-[11px] text-zinc-500">Or leave blank if using custom text only</div>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-studio-800 text-[11px] font-bold text-zinc-300">Browse</span>
+                        <input type="file" id="modalArtworkInput" class="hidden">
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Project Notes / Event Deadline</label>
+                    <textarea id="custNotes" rows="3" placeholder="Tell us about sizes needed (e.g., 2M, 4L, 1XL), deadline date, or placement tweaks..." class="w-full bg-studio-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-neon-cyan"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeOrderModal()" class="px-5 py-3 rounded-xl bg-studio-800 hover:bg-zinc-700 text-xs font-bold text-zinc-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-vibrant text-studio-950 font-extrabold text-sm shadow-lg hover:opacity-95 transition-opacity">
+                        Preview Order Request
+                    </button>
+                </div>
+            </form>
+
+            <!-- Confirmation View (Hidden until submitted) -->
+            <div id="orderConfirmationView" class="hidden p-8 text-center">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="text-2xl font-black text-white mb-2">Order Request Preview</h4>
+                <p class="text-sm text-zinc-300 max-w-md mx-auto mb-6">
+                    Preview for <span id="confirmCustName" class="text-neon-cyan font-bold"></span> (<span id="confirmCustEmail" class="text-white font-semibold"></span>). Nothing was sent to ChromaPress.
+                </p>
+                <div id="confirmReferenceBox" class="bg-studio-950 border border-zinc-800 rounded-2xl p-4 text-left text-xs text-zinc-400 mb-6 space-y-1">
+                    <!-- Summary injected -->
+                </div>
+                <button type="button" onclick="resetAndCloseModal()" class="w-full py-3.5 rounded-xl bg-white text-studio-950 font-extrabold text-sm hover:bg-neon-cyan transition-colors">
+                    Back to Studio
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // --- 1. APPLICATION STATE ---
+        const state = {
+            item: 'tshirt',
+            color: 'black',
+            colorHex: '#18181b',
+            colorName: 'Jet Black',
+            placement: 'front',
+            size: 'standard',
+            graphic: 'bolt',
+            uploadedImageUrl: null,
+            customText: 'YOUR BRAND',
+            fontClass: 'font-display',
+            textColor: '#ffffff',
+            quantity: 1
+        };
+
+        // Pricing Configuration
+        const ITEM_PRICES = {
+            tshirt: { name: 'Classic T-Shirt', base: 14.00 },
+            hoodie: { name: 'Fleece Hoodie', base: 28.00 },
+            tote:   { name: 'Canvas Tote Bag', base: 10.00 },
+            hat:    { name: 'Structured Cap', base: 13.00 },
+            byo:    { name: 'BYO Garment (Press Only)', base: 6.00 }
+        };
+
+        const SIZE_PRICES = {
+            pocket:    { label: 'Pocket (4"×4")', add: 2.00, dims: 'Approx. 4" × 4"' },
+            standard:  { label: 'Standard (10"×12")', add: 4.00, dims: 'Approx. 10" × 12"' },
+            oversized: { label: 'Oversized (13"×17")', add: 7.00, dims: 'Approx. 13" × 17"' }
+        };
+
+        const PLACEMENT_LABELS = {
+            front:  'Front Center',
+            chest:  'Left Chest',
+            back:   'Full Back',
+            sleeve: 'Sleeve / Side'
+        };
+
+        // --- 2. GARMENT SVG RENDERER ---
+        function renderGarmentSVG() {
+            const wrapper = document.getElementById('garmentSvgWrapper');
+            const fill = state.colorHex;
+            // Subtle stroke contrast for black vs light garments
+            const stroke = state.color === 'white' ? '#d4d4d8' : '#52525b';
+            const detailShade = state.color === 'black' ? '#27272a' : 'rgba(0,0,0,0.18)';
+
+            let svgMarkup = '';
+
+            if (state.item === 'tshirt' || state.item === 'byo') {
+                const isBack = state.placement === 'back';
+                svgMarkup = `
+                    <svg viewBox="0 0 400 400" class="w-full h-full max-h-[380px]">
+                        <path d="M112,48 L155,32 C172,48 228,48 245,32 L288,48 L368,108 L332,168 L285,136 L285,368 L115,368 L115,136 L68,168 L32,108 Z"
+                              fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+                        ${isBack
+                            ? `<path d="M155,32 C175,42 225,42 245,32" fill="none" stroke="${stroke}" stroke-width="2.5"/>`
+                            : `<path d="M155,32 C170,62 230,62 245,32 C230,48 170,48 155,32 Z" fill="${detailShade}" stroke="${stroke}" stroke-width="1.5"/>`
+                        }
+                        ${state.item === 'byo' ? `<text x="200" y="348" text-anchor="middle" fill="#00f5d4" font-size="10" font-weight="bold" letter-spacing="2">YOUR GARMENT</text>` : ''}
+                    </svg>
+                `;
+            } else if (state.item === 'hoodie') {
+                svgMarkup = `
+                    <svg viewBox="0 0 400 400" class="w-full h-full max-h-[380px]">
+                        <!-- Sleeves & Torso -->
+                        <path d="M115,65 L52,135 L72,275 L105,275 L115,165 L115,365 L285,365 L285,165 L295,275 L328,275 L348,135 L285,65 Z"
+                              fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- Hood -->
+                        <path d="M145,68 C145,22 255,22 255,68 C240,88 160,88 145,68 Z"
+                              fill="${detailShade}" stroke="${stroke}" stroke-width="2.5"/>
+                        <!-- Drawstrings -->
+                        <line x1="185" y1="84" x2="185" y2="125" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="215" y1="84" x2="215" y2="125" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Kangaroo Pocket -->
+                        <path d="M145,270 L255,270 L270,345 L130,345 Z" fill="${detailShade}" stroke="${stroke}" stroke-width="2"/>
+                    </svg>
+                `;
+            } else if (state.item === 'tote') {
+                svgMarkup = `
+                    <svg viewBox="0 0 400 400" class="w-full h-full max-h-[380px]">
+                        <!-- Straps -->
+                        <path d="M145,135 C145,45 255,45 255,135" fill="none" stroke="${fill}" stroke-width="14" stroke-linecap="round"/>
+                        <path d="M145,135 C145,45 255,45 255,135" fill="none" stroke="${stroke}" stroke-width="2"/>
+                        <!-- Bag Body -->
+                        <rect x="95" y="130" width="210" height="235" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+                        <line x1="95" y1="152" x2="305" y2="152" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    </svg>
+                `;
+            } else if (state.item === 'hat') {
+                svgMarkup = `
+                    <svg viewBox="0 0 400 400" class="w-full h-full max-h-[380px]">
+                        <!-- Crown -->
+                        <path d="M95,215 C95,115 305,115 305,215 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+                        <!-- Panel Seams -->
+                        <path d="M200,138 L200,215" stroke="${stroke}" stroke-width="1.5" opacity="0.6"/>
+                        <!-- Top Button -->
+                        <circle cx="200" cy="135" r="6" fill="${detailShade}" stroke="${stroke}" stroke-width="1.5"/>
+                        <!-- Curved Brim -->
+                        <path d="M80,215 Q200,255 320,215 Q295,268 200,268 Q105,268 80,215 Z" fill="${detailShade}" stroke="${stroke}" stroke-width="2.5"/>
+                    </svg>
+                `;
+            }
+
+            wrapper.innerHTML = svgMarkup;
+        }
+
+        // --- 3. PRINT OVERLAY POSITION & CONTENT ---
+        function updatePrintOverlay() {
+            const overlay = document.getElementById('printOverlayZone');
+            const graphicBox = document.getElementById('graphicPreviewContainer');
+            const textOutput = document.getElementById('textPreviewOutput');
+
+            // Position & Scale based on Item, Placement, and Print Size
+            let top = '34%';
+            let left = '34%';
+            let width = '32%';
+            let height = '32%';
+
+            if (state.item === 'hat') {
+                top = '38%';
+                left = '38%';
+                width = '24%';
+                height = '18%';
+            } else if (state.item === 'tote') {
+                top = '45%';
+                left = '33%';
+                width = '34%';
+                height = '34%';
+            } else {
+                // Shirts / Hoodies
+                if (state.placement === 'chest') {
+                    top = '33%';
+                    left = '53%';
+                    width = '15%';
+                    height = '15%';
+                } else if (state.placement === 'sleeve') {
+                    top = '33%';
+                    left = '15%';
+                    width = '14%';
+                    height = '16%';
+                } else {
+                    // Front Center or Full Back
+                    if (state.size === 'pocket') {
+                        top = '34%'; left = '41%'; width = '18%'; height = '18%';
+                    } else if (state.size === 'oversized') {
+                        top = '28%'; left = '30%'; width = '40%'; height = '44%';
+                    } else {
+                        top = '31%'; left = '33%'; width = '34%'; height = '36%';
+                    }
+                }
+            }
+
+            overlay.style.top = top;
+            overlay.style.left = left;
+            overlay.style.width = width;
+            overlay.style.height = height;
+
+            // Render Graphic or Uploaded Image
+            graphicBox.innerHTML = '';
+            if (state.uploadedImageUrl) {
+                const img = document.createElement('img');
+                img.src = state.uploadedImageUrl;
+                img.alt = 'Custom Upload Preview';
+                img.className = 'max-h-16 sm:max-h-20 w-auto object-contain rounded';
+                graphicBox.appendChild(img);
+            } else if (state.graphic === 'bolt') {
+                graphicBox.innerHTML = `<i class="fa-solid fa-bolt text-2xl sm:text-4xl text-transparent bg-clip-text bg-gradient-vibrant drop-shadow"></i>`;
+            } else if (state.graphic === 'crown') {
+                graphicBox.innerHTML = `<i class="fa-solid fa-crown text-2xl sm:text-4xl text-neon-gold drop-shadow"></i>`;
+            }
+
+            // Render Custom Text
+            textOutput.textContent = state.customText.trim();
+            textOutput.className = `${state.fontClass} tracking-wider leading-tight break-words max-w-full drop-shadow`;
+            textOutput.style.color = state.textColor;
+
+            // Adjust font sizing dynamically
+            const isSmallZone = state.placement === 'chest' || state.placement === 'sleeve' || state.item === 'hat' || state.size === 'pocket';
+            textOutput.style.fontSize = isSmallZone ? '0.65rem' : (state.size === 'oversized' ? '1.35rem' : '1.05rem');
+        }
+
+        // --- 4. PRICING & UI SYNC ---
+        function calculateQuote() {
+            const itemBase = ITEM_PRICES[state.item].base;
+            const sizeAdd = SIZE_PRICES[state.size].add;
+            const rawUnit = itemBase + sizeAdd;
+
+            let discountRate = 0;
+            if (state.quantity >= 25) {
+                discountRate = 0.25;
+            } else if (state.quantity >= 10) {
+                discountRate = 0.15;
+            }
+
+            const finalUnit = rawUnit * (1 - discountRate);
+            const total = finalUnit * state.quantity;
+
+            return {
+                unit: finalUnit.toFixed(2),
+                total: total.toFixed(2),
+                discountPercent: Math.round(discountRate * 100)
+            };
+        }
+
+        function updateUI() {
+            renderGarmentSVG();
+            updatePrintOverlay();
+
+            const quote = calculateQuote();
+
+            // Update Preview Labels
+            document.getElementById('previewLabelItem').textContent = ITEM_PRICES[state.item].name;
+            document.getElementById('previewLabelColor').textContent = state.colorName;
+            document.getElementById('previewLabelPlacement').textContent =
+                `${PLACEMENT_LABELS[state.placement]} • ${SIZE_PRICES[state.size].label.split(' ')[0]}`;
+            document.getElementById('printDimensionsHint').textContent = SIZE_PRICES[state.size].dims;
+
+            // Update Prices
+            document.getElementById('unitPriceDisplay').textContent = `$${quote.unit}`;
+            document.getElementById('totalPriceDisplay').textContent = `$${quote.total}`;
+
+            // Discount Badge & Tier Highlighting
+            const badge = document.getElementById('discountBadge');
+            const t1 = document.getElementById('tier1Box');
+            const t2 = document.getElementById('tier2Box');
+            const t3 = document.getElementById('tier3Box');
+
+            [t1, t2, t3].forEach(el => {
+                el.className = 'p-2.5 rounded-xl border border-zinc-800 bg-studio-950 text-zinc-400 transition-colors';
+            });
+
+            if (quote.discountPercent > 0) {
+                badge.textContent = `${quote.discountPercent}% Bulk Savings!`;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (state.quantity >= 25) {
+                t3.className = 'p-2.5 rounded-xl border border-neon-gold bg-neon-gold/10 text-white transition-colors';
+            } else if (state.quantity >= 10) {
+                t2.className = 'p-2.5 rounded-xl border border-neon-cyan bg-neon-cyan/10 text-white transition-colors';
+            } else {
+                t1.className = 'p-2.5 rounded-xl border border-neon-cyan bg-neon-cyan/10 text-white transition-colors';
+            }
+        }
+
+        // --- 5. EVENT LISTENERS ---
+        // Item buttons
+        document.querySelectorAll('.item-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.item-btn').forEach(b => {
+                    b.classList.remove('border-neon-cyan', 'bg-neon-cyan/10');
+                    b.classList.add('border-zinc-800', 'bg-studio-950');
+                });
+                btn.classList.remove('border-zinc-800', 'bg-studio-950');
+                btn.classList.add('border-neon-cyan', 'bg-neon-cyan/10');
+
+                state.item = btn.dataset.item;
+                updateUI();
+            });
+        });
+
+        // Preset shortcut from catalog cards
+        function selectPresetItem(itemKey) {
+            const targetBtn = document.querySelector(`.item-btn[data-item="${itemKey}"]`);
+            if (targetBtn) targetBtn.click();
+            document.getElementById('customizer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Color buttons
+        document.querySelectorAll('.color-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.color-btn').forEach(b => {
+                    b.classList.remove('ring-2', 'ring-neon-cyan', 'ring-offset-2', 'ring-offset-studio-900');
+                });
+                btn.classList.add('ring-2', 'ring-neon-cyan', 'ring-offset-2', 'ring-offset-studio-900');
+
+                state.color = btn.dataset.color;
+                state.colorHex = btn.dataset.hex;
+                state.colorName = btn.dataset.name;
+                updateUI();
+            });
+        });
+
+        // Placement & Size selects
+        document.getElementById('placementSelect').addEventListener('change', (e) => {
+            state.placement = e.target.value;
+            updateUI();
+        });
+
+        document.getElementById('sizeSelect').addEventListener('change', (e) => {
+            state.size = e.target.value;
+            updateUI();
+        });
+
+        // Graphic preset buttons
+        document.querySelectorAll('.graphic-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.graphic-btn').forEach(b => {
+                    b.classList.remove('border-neon-cyan', 'bg-neon-cyan/10', 'text-white');
+                    b.classList.add('border-zinc-800', 'bg-studio-950', 'text-zinc-300');
+                });
+                btn.classList.remove('border-zinc-800', 'bg-studio-950', 'text-zinc-300');
+                btn.classList.add('border-neon-cyan', 'bg-neon-cyan/10', 'text-white');
+
+                state.uploadedImageUrl = null;
+                state.graphic = btn.dataset.graphic;
+                updateUI();
+            });
+        });
+
+        // Live Artwork Image Upload for Mockup Preview
+        document.getElementById('liveArtworkUpload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                state.uploadedImageUrl = ev.target.result;
+                document.getElementById('modalFileName').textContent = file.name;
+                updateUI();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Custom Text Input
+        document.getElementById('customTextInput').addEventListener('input', (e) => {
+            state.customText = e.target.value;
+            updatePrintOverlay();
+        });
+
+        // Font selector buttons
+        document.querySelectorAll('.font-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.font-btn').forEach(b => {
+                    b.classList.remove('border-neon-cyan', 'bg-neon-cyan/10', 'text-white');
+                    b.classList.add('border-zinc-800', 'bg-studio-950', 'text-zinc-300');
+                });
+                btn.classList.remove('border-zinc-800', 'bg-studio-950', 'text-zinc-300');
+                btn.classList.add('border-neon-cyan', 'bg-neon-cyan/10', 'text-white');
+
+                state.fontClass = btn.dataset.font;
+                updatePrintOverlay();
+            });
+        });
+
+        // Text Color buttons
+        document.querySelectorAll('.tcolor-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tcolor-btn').forEach(b => {
+                    b.classList.remove('ring-2', 'ring-neon-cyan', 'ring-offset-2', 'ring-offset-studio-900');
+                });
+                btn.classList.add('ring-2', 'ring-neon-cyan', 'ring-offset-2', 'ring-offset-studio-900');
+
+                state.textColor = btn.dataset.tcolor;
+                updatePrintOverlay();
+            });
+        });
+
+        // Quantity Controls
+        function setQty(val) {
+            const parsed = Math.max(1, Math.min(500, parseInt(val, 10) || 1));
+            state.quantity = parsed;
+            document.getElementById('qtyInput').value = parsed;
+            updateUI();
+        }
+
+        document.getElementById('qtyMinus').addEventListener('click', () => setQty(state.quantity - 1));
+        document.getElementById('qtyPlus').addEventListener('click', () => setQty(state.quantity + 1));
+        document.getElementById('qtyInput').addEventListener('input', (e) => setQty(e.target.value));
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const content = trigger.nextElementSibling;
+                const icon = trigger.querySelector('i');
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Render free-form customer input as text inside the preview template.
+        function escapeHtml(value) {
+            const el = document.createElement('span');
+            el.textContent = value;
+            return el.innerHTML;
+        }
+
+        // --- 6. MODAL & SUBMISSION LOGIC ---
+        function openOrderModal() {
+            const quote = calculateQuote();
+            const summaryHtml = `
+                <div><span class="text-zinc-500">Item:</span> <strong class="text-white">${ITEM_PRICES[state.item].name}</strong></div>
+                <div><span class="text-zinc-500">Color:</span> <strong class="text-white">${state.colorName}</strong></div>
+                <div><span class="text-zinc-500">Placement:</span> <strong class="text-white">${PLACEMENT_LABELS[state.placement]}</strong></div>
+                <div><span class="text-zinc-500">Print Size:</span> <strong class="text-white">${SIZE_PRICES[state.size].label.split(' ')[0]}</strong></div>
+                <div><span class="text-zinc-500">Quantity:</span> <strong class="text-white">${state.quantity} pcs</strong></div>
+                <div><span class="text-zinc-500">Est. Total:</span> <strong class="text-neon-cyan">$${quote.total} ($${quote.unit}/ea)</strong></div>
+            `;
+            document.getElementById('modalSpecSummary').innerHTML = summaryHtml;
+
+            const modal = document.getElementById('orderModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('modalArtworkInput').addEventListener('change', (e) => {
+            if (e.target.files[0]) {
+                document.getElementById('modalFileName').textContent = e.target.files[0].name;
+            }
+        });
+
+        document.getElementById('customOrderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const email = document.getElementById('custEmail').value.trim();
+            const notes = document.getElementById('custNotes').value.trim();
+            const quote = calculateQuote();
+
+            document.getElementById('confirmCustName').textContent = name;
+            document.getElementById('confirmCustEmail').textContent = email;
+
+            const orderId = 'CP-' + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('confirmReferenceBox').innerHTML = `
+                <div class="flex justify-between"><span class="text-zinc-500">Reference #:</span><strong class="text-white font-mono">${orderId}</strong></div>
+                <div class="flex justify-between"><span class="text-zinc-500">Configuration:</span><strong class="text-white">${state.quantity}× ${ITEM_PRICES[state.item].name} (${state.colorName})</strong></div>
+                <div class="flex justify-between"><span class="text-zinc-500">Print Setup:</span><strong class="text-white">${PLACEMENT_LABELS[state.placement]} • ${SIZE_PRICES[state.size].label}</strong></div>
+                <div class="flex justify-between"><span class="text-zinc-500">Custom Text:</span><strong class="text-white">${escapeHtml(state.customText || 'Artwork Only')}</strong></div>
+                <div class="flex justify-between"><span class="text-zinc-500">Estimated Quote:</span><strong class="text-neon-cyan">$${quote.total}</strong></div>
+                ${notes ? `<div class="pt-1 border-t border-zinc-800"><span class="text-zinc-500">Notes:</span> <span class="text-zinc-300">${escapeHtml(notes)}</span></div>` : ''}
+            `;
+
+            document.getElementById('customOrderForm').classList.add('hidden');
+            document.getElementById('orderConfirmationView').classList.remove('hidden');
+        });
+
+        function resetAndCloseModal() {
+            document.getElementById('customOrderForm').reset();
+            document.getElementById('customOrderForm').classList.remove('hidden');
+            document.getElementById('orderConfirmationView').classList.add('hidden');
+            closeOrderModal();
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+        });
+    </script>
+
+</body></html>
